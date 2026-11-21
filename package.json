@@ -1,0 +1,7 @@
+{
+  "name": "apartment-complaint-system",
+  "private": true,
+  "scripts": {
+    "start": "cd backend && npm start"
+  }
+}

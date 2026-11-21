@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1D6F55">
+<meta name="description" content="Smart Apartment: report issues, track repairs, coordinate maintenance and recover lost items in one place.">
+<title>Smart Apartment — Manage · Track · Resolve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body class="landing">
+
+<header class="l-header">
+  <div class="l-wrap">
+    <a href="/" class="brand"><span class="brand-mark" data-icon="building"></span><span class="brand-name">Smart Apartment<small>Service platform</small></span></a>
+    <nav class="l-nav" id="site-nav" aria-label="Main">
+      <a href="/" data-nav="home">Home</a>
+      <a href="/#services" data-nav="services">Services</a>
+      <a href="/#tracking" data-nav="tracking">Tracking</a>
+      <a href="/#maintenance" data-nav="maintenance">Maintenance</a>
+      <a href="/#recovery" data-nav="recovery">Item Recovery</a>
+      <a href="/help.html" data-nav="help">Help</a>
+    </nav>
+    <div class="l-actions" id="nav-actions">
+      <a href="/login.html" class="btn btn-primary l-login">Login</a>
+    </div>
+    <button type="button" class="l-burger" id="nav-burger" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="ic-open" data-icon="menu"></span><span class="ic-close" data-icon="x"></span>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="l-hero" id="home">
+  <div class="l-wrap">
+    <div>
+      <span class="l-kicker"><span data-icon="check"></span>For residents, technicians and management</span>
+      <h1><em>Manage</em><span class="dot">•</span><wbr><em>Track</em><span class="dot">•</span><wbr><em>Resolve</em></h1>
+      <p class="lead">Report a problem in under a minute, watch it move from verification to repair, and confirm the fix. Every step is recorded, every update reaches you.</p>
+      <div class="l-cta">
+        <a href="/login.html" id="hero-primary-cta" class="btn btn-primary btn-lg"><span data-icon="plus"></span> Report an issue</a>
+        <a href="/#tracking" id="hero-secondary-cta" class="btn btn-outline-ink btn-lg">Track a complaint</a>
+      </div>
+      <div class="l-trust"><span><span data-icon="camera"></span>Photo &amp; video proof</span><span><span data-icon="bell"></span>Live notifications</span><span><span data-icon="clock"></span>Transparent timelines</span></div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="m-bar"><i></i><i></i><i></i></div>
+      <div class="m-card"><div class="m-row"><div><div class="code">CMP-2026-482913</div><h4>Bathroom ceiling leak</h4></div><span class="tag tag-status-inprogress">In Progress</span></div>
+        <div class="pbar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="cur"></i><i></i><i></i></div><div class="pbar-labels"><span>Filed</span><span style="color:var(--primary);font-weight:700">Working</span><span>Done</span></div></div>
+      <div class="m-card"><div class="m-row"><div><div class="code">Technician</div><h4>Ravi · working for</h4></div><div class="timer" style="font-size:1.4rem">00:42:18</div></div></div>
+      <div class="m-card"><div class="m-row"><div><div class="code">Next step</div><h4>Is the problem fixed?</h4></div><span class="btn btn-primary btn-sm">Confirm</span></div></div>
+      <div class="float-chip a"><span data-icon="check"></span>Verified by admin</div>
+      <div class="float-chip b"><span data-icon="bell"></span>Work has started</div>
+    </div>
+  </div>
+</section>
+
+<section class="l-section" id="services">
+  <div class="l-wrap">
+    <div class="l-head"><span class="l-kicker">Services</span><h2>Everything you need, in one place</h2><p>Services that need your account will ask you to log in first.</p></div>
+    <div class="l-grid-3">
+      <a class="q-tile" href="/login.html" data-quick-link data-resident-href="/resident/new-complaint.html"><span class="q-ic" data-icon="plus-circle"></span><h3>Report an Issue</h3><p>Leaks, power, lift, cleaning and more — with photos and Voice-to-Text.</p></a>
+      <a class="q-tile" href="/#tracking"><span class="q-ic" data-icon="list"></span><h3>Complaint Tracking</h3><p>See exactly where your request stands, step by step.</p></a>
+      <a class="q-tile" href="/#maintenance"><span class="q-ic" data-icon="wrench"></span><h3>Maintenance</h3><p>Follow the repair: who is assigned, when work starts and when it is done.</p></a>
+      <a class="q-tile warm" href="/#recovery"><span class="q-ic" data-icon="package"></span><h3>Item Recovery</h3><p>Left something behind after check-out? We help you get it back.</p></a>
+      <a class="q-tile warm" href="/login.html" data-quick-link data-resident-href="/resident/notifications.html"><span class="q-ic" data-icon="bell"></span><h3>Notifications</h3><p>Updates in the app and by email, plus announcements from management.</p></a>
+      <a class="q-tile" href="/help.html"><span class="q-ic" data-icon="help"></span><h3>Support</h3><p>Answers to common questions and what to do in an emergency.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="l-section tint" id="how">
+  <div class="l-wrap">
+    <div class="l-head"><span class="l-kicker">How it works</span><h2>From “something is wrong” to “fixed”</h2><p>Four clear steps, each visible to you.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Report it</h3><p>Pick the problem, show where it is, add a photo or say it out loud with Voice-to-Text.</p></div>
+      <div class="step"><h3>We verify &amp; assign</h3><p>Management checks it, sets the priority and sends the right technician.</p></div>
+      <div class="step"><h3>It gets repaired</h3><p>The technician starts the job, records the work and uploads proof of the fix.</p></div>
+      <div class="step"><h3>You confirm</h3><p>Check the repair, confirm it — or reopen it — and rate the service.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="l-section">
+  <div class="l-wrap">
+    <div class="l-head"><span class="l-kicker">Common issues</span><h2>Everything an apartment community deals with</h2></div>
+    <div class="l-grid-4">
+      <div class="issue"><span data-icon="droplet"></span>Plumbing &amp; water</div>
+      <div class="issue"><span data-icon="zap"></span>Electrical</div>
+      <div class="issue"><span data-icon="arrowup"></span>Lift</div>
+      <div class="issue"><span data-icon="spray"></span>Cleaning</div>
+      <div class="issue"><span data-icon="lock"></span>Security</div>
+      <div class="issue"><span data-icon="car"></span>Parking</div>
+      <div class="issue"><span data-icon="users"></span>Common areas</div>
+      <div class="issue"><span data-icon="wrench"></span>General maintenance</div>
+    </div>
+  </div>
+</section>
+
+<section class="l-section tint" id="tracking">
+  <div class="l-wrap l-grid-2">
+    <div>
+      <span class="l-kicker">Complaint tracking</span>
+      <div class="l-head" style="margin-bottom:0"><h2>See every step, not just a status</h2></div>
+      <ul class="l-list">
+        <li><span data-icon="check"></span><span><b>A real timeline</b> — who did what, and when, with their notes.</span></li>
+        <li><span data-icon="check"></span><span><b>Priority and ownership</b> — you know it is being handled, and by whom.</span></li>
+        <li><span data-icon="check"></span><span><b>Confirm, rate or reopen</b> — you have the final say on the fix.</span></li>
+      </ul>
+      <form class="track-card" id="track-form" novalidate>
+        <label for="track-id">Track a complaint by its ID</label>
+        <div class="track-row">
+          <input class="form-control" id="track-id" name="track-id" placeholder="CMP-2026-123456" autocomplete="off" maxlength="24" aria-describedby="track-msg">
+          <button class="btn btn-primary" type="submit">Track</button>
+        </div>
+        <p class="track-msg" id="track-msg" role="status" aria-live="polite">Your Complaint ID was shown when you submitted the complaint. Complaint details are private to the person who filed them.</p>
+      </form>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <ol class="journey vertical" style="border:0;box-shadow:none;background:transparent">
+        <li class="done"><span class="dot"><span data-icon="check"></span></span><div>Submitted<small>10:02 AM</small></div></li>
+        <li class="done"><span class="dot"><span data-icon="check"></span></span><div>Admin verification<small>10:15 AM</small></div></li>
+        <li class="done"><span class="dot"><span data-icon="check"></span></span><div>Staff assigned<small>Ravi</small></div></li>
+        <li class="current"><span class="dot">4</span><div>Repair in progress</div></li>
+        <li><span class="dot">5</span><div>Resident confirmation</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="l-section" id="maintenance">
+  <div class="l-wrap l-grid-2">
+    <div class="mock" aria-hidden="true">
+      <div class="m-card"><div class="m-row"><div><div class="code">Example · your request</div><h4>Kitchen tap dripping</h4></div><span class="chip primary">Work in progress</span></div>
+        <div class="pbar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="cur"></i><i></i><i></i></div>
+        <div class="pbar-labels"><span>Filed</span><span style="color:var(--primary);font-weight:700">Working</span><span>Done</span></div></div>
+      <div class="m-card"><div class="worktime"><div class="wt"><span>Technician</span><b>Ravi</b></div><div class="wt"><span>Started</span><b>10:30 AM</b></div><div class="wt live"><span>Time spent</span><b>1h 35m</b></div></div></div>
+    </div>
+    <div>
+      <span class="l-kicker">Maintenance</span>
+      <div class="l-head" style="margin-bottom:0"><h2>Know when the work starts, and when it is done</h2></div>
+      <ul class="l-list">
+        <li><span data-icon="check"></span><span><b>Your technician</b> — see who has been assigned to your request.</span></li>
+        <li><span data-icon="check"></span><span><b>Work progress</b> — started, in progress and completed, with the time spent.</span></li>
+        <li><span data-icon="check"></span><span><b>Photos of the repair</b> — before, during and after.</span></li>
+        <li><span data-icon="check"></span><span><b>You confirm</b> — a job closes only when you are happy with the fix.</span></li>
+      </ul>
+      <div class="l-cta"><a class="btn btn-primary" href="/login.html" data-quick-link data-resident-href="/resident/complaints.html" data-admin-href="/admin/complaints.html">View my maintenance requests</a></div>
+      <p class="hint" style="margin-top:.9rem">Technicians use their own sign-in and task screens. Residents can follow the progress of their own requests only.</p>
+    </div>
+  </div>
+</section>
+
+<section class="l-section tint" id="recovery">
+  <div class="l-wrap l-grid-2">
+    <div>
+      <span class="l-kicker">Item recovery</span>
+      <div class="l-head" style="margin-bottom:1rem"><h2>Left something behind? We will help you get it back</h2><p>Report the missing item, we verify it, and you choose to collect it or have it couriered.</p></div>
+      <div class="flow"><span class="on">Report</span><span class="arrow">→</span><span>Verification</span><span class="arrow">→</span><span>Found</span><span class="arrow">→</span><span>Collect or courier</span><span class="arrow">→</span><span>Delivered</span><span class="arrow">→</span><span class="on">Closed</span></div>
+      <div class="l-cta">
+        <a class="btn btn-primary" href="/login.html" data-quick-link data-resident-href="/resident/recovery-new.html" data-admin-href="/admin/recovery.html">Report a missing item</a>
+        <a class="btn btn-outline-ink" href="/login.html" data-quick-link data-resident-href="/resident/recovery.html" data-admin-href="/admin/recovery.html">My recovery requests</a>
+      </div>
+    </div>
+    <div>
+      <span class="l-kicker">Digital evidence</span>
+      <div class="l-head" style="margin-bottom:1rem"><h2>Proof before, during and after</h2></div>
+      <div class="ev-trio" aria-hidden="true"><div class="ev-box"><span data-icon="camera"></span>Before repair</div><div class="ev-box"><span data-icon="wrench"></span>During repair</div><div class="ev-box"><span data-icon="check"></span>After repair</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="l-section" id="notifications">
+  <div class="l-wrap l-grid-2">
+    <div>
+      <span class="l-kicker">Notifications</span>
+      <div class="l-head" style="margin-bottom:0"><h2>Always in the loop</h2><p>In the app and by email — verification, assignment, work started, repair done, announcements and item updates.</p></div>
+    </div>
+    <div class="note-mock" aria-hidden="true">
+      <div class="n"><span class="a-ic" data-icon="wrench"></span><div><b>Work has started</b><span class="t">Ravi has started work on CMP-2026-482913.</span></div></div>
+      <div class="n"><span class="a-ic" data-icon="check"></span><div><b>Repair completed</b><span class="t">Please confirm once you have checked the fix.</span></div></div>
+      <div class="n"><span class="a-ic" data-icon="megaphone"></span><div><b>Water supply maintenance</b><span class="t">Tomorrow, 10am to 1pm.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="l-section" id="need-help" style="padding-top:0">
+  <div class="l-wrap">
+    <div class="l-cta-band">
+      <div><h2>Need help?</h2><p>Browse the answers in the Help centre. To report an issue, log in with your resident account. Accounts are created by the apartment office — ask them if you do not have one yet.</p></div>
+      <div class="l-cta" id="cta-actions" style="margin:0"><a href="/help.html" class="btn btn-light btn-lg">Help centre</a><a href="/login.html" class="btn btn-line btn-lg">Login</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="l-footer">
+  <div class="l-wrap">
+    <div><b>Smart Apartment</b> · Complaint &amp; Issue Tracking · Casagrand Highcity, Chennai</div>
+    <nav><a href="/#services">Services</a><a href="/help.html">Help</a><a href="/login.html">Login</a></nav>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/landing.js"></script>
+<script src="js/site-nav.js"></script>
+<script src="js/tracking-lookup.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

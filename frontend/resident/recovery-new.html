@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Report Missing Item — Smart Apartment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-root"></aside>
+
+  <main class="main-pane">
+    <div class="page-header">
+      <div>
+        <h1>Report Missing Item</h1>
+        <div class="eyebrow">Tell us what you left behind and we will look for it.</div>
+      </div>
+      <a href="/resident/recovery.html" class="btn btn-outline-ink">My Recovery Requests</a>
+    </div>
+
+    <div id="flash"></div>
+
+    <div id="rec-new-success" class="panel rec-success" hidden>
+      <h2 style="font-size:1.2rem;">Your recovery request has been submitted successfully.</h2>
+      <div class="rec-id" id="rec-new-id"></div>
+      <p class="skeleton-text">Keep this Request ID for reference. We will notify you as soon as there is an update.</p>
+      <div class="rec-actions" style="justify-content:center;">
+        <a class="btn btn-primary" id="rec-new-view" href="#">View Request</a>
+        <a class="btn btn-outline-ink" href="/resident/recovery.html">My Recovery Requests</a>
+      </div>
+    </div>
+
+    <form id="rec-new-form" novalidate>
+      <div class="panel">
+        <div class="panel-title">Your details</div>
+        <div class="resident-info-grid">
+          <div class="info-field"><span class="info-label">Request ID</span><span class="info-value" style="font-weight:500;">Generated on submit</span></div>
+          <div class="info-field"><span class="info-label">Resident name</span><span class="info-value" id="rec-info-name">…</span></div>
+          <div class="info-field"><span class="info-label">Phone</span><span class="info-value" id="rec-info-phone">…</span></div>
+          <div class="info-field"><span class="info-label">Email</span><span class="info-value" id="rec-info-email" style="overflow-wrap:anywhere;">…</span></div>
+          <div class="info-field"><span class="info-label">Room / Apartment</span><span class="info-value" id="rec-info-room">…</span></div>
+        </div>
+        <div class="rec-form-grid mt-3" id="rec-room-wrap" hidden>
+          <div class="full">
+            <label for="room_number">Room / Apartment number</label>
+            <input type="text" class="form-control" id="room_number" name="room_number" maxlength="40" placeholder="e.g. A-101">
+            <div class="rec-field-error" data-error-for="room_number"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Stay details</div>
+        <div class="rec-form-grid">
+          <div>
+            <label for="check_in_date">Check-in date</label>
+            <input type="date" class="form-control" id="check_in_date" name="check_in_date" required>
+            <div class="rec-field-error" data-error-for="check_in_date"></div>
+          </div>
+          <div>
+            <label for="check_out_date">Check-out date</label>
+            <input type="date" class="form-control" id="check_out_date" name="check_out_date" required>
+            <div class="rec-field-error" data-error-for="check_out_date"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Missing item</div>
+        <div class="rec-form-grid">
+          <div>
+            <label for="item_name">Missing item name</label>
+            <input type="text" class="form-control" id="item_name" name="item_name" maxlength="120" required>
+            <div class="rec-field-error" data-error-for="item_name"></div>
+          </div>
+          <div>
+            <label for="item_category">Item category</label>
+            <select class="form-select" id="item_category" name="item_category" required>
+              <option value="">Select a category</option>
+            </select>
+            <div class="rec-field-error" data-error-for="item_category"></div>
+          </div>
+          <div class="full">
+            <label for="item_description">Item description</label>
+            <textarea class="form-control" id="item_description" name="item_description" rows="3" maxlength="2000" placeholder="Colour, brand, size, anything that helps identify it" required></textarea>
+            <div class="rec-field-error" data-error-for="item_description"></div>
+          </div>
+          <div>
+            <label for="last_seen_location">Last seen location</label>
+            <input type="text" class="form-control" id="last_seen_location" name="last_seen_location" maxlength="150" placeholder="e.g. Bedroom wardrobe" required>
+            <div class="rec-field-error" data-error-for="last_seen_location"></div>
+          </div>
+          <div>
+            <label for="missing_date">Missing date</label>
+            <input type="date" class="form-control" id="missing_date" name="missing_date" required>
+            <div class="rec-field-error" data-error-for="missing_date"></div>
+          </div>
+          <div class="full">
+            <label for="item_photo">Item photo <span class="skeleton-text">(optional — JPG, PNG or WEBP, up to 5 MB)</span></label>
+            <input type="file" class="form-control" id="item_photo" name="item_photo" accept="image/jpeg,image/png,image/webp">
+            <div class="rec-field-error" data-error-for="item_photo"></div>
+            <img id="rec-photo-preview" class="rec-photo mt-2" alt="Selected item photo preview" hidden>
+          </div>
+          <div class="full">
+            <label for="additional_info">Additional information <span class="skeleton-text">(optional)</span></label>
+            <textarea class="form-control" id="additional_info" name="additional_info" rows="2" maxlength="2000"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="rec-new-submit">Submit Recovery Request</button>
+    </form>
+  </main>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/recovery.js"></script>
+</body>
+</html>

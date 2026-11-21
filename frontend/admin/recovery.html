@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Item Recovery Management — Smart Apartment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-root"></aside>
+
+  <main class="main-pane">
+    <div class="page-header">
+      <div>
+        <h1>Item Recovery Management</h1>
+        <div class="eyebrow">Verify, return and close items residents left behind.</div>
+      </div>
+    </div>
+
+    <div id="flash"></div>
+
+    <div class="rec-stats" id="rec-stats"></div>
+
+    <div class="panel">
+      <div class="panel-title">Courier charge</div>
+      <form id="rec-settings-form" class="rec-form-grid" novalidate>
+        <div>
+          <label for="rec-courier-charge">Charge billed to residents for courier delivery (₹)</label>
+          <input type="number" class="form-control" id="rec-courier-charge" min="0.01" max="100000" step="0.01" inputmode="decimal" required>
+          <div class="rec-field-error" id="rec-settings-error"></div>
+        </div>
+        <div style="align-self:end;">
+          <button type="submit" class="btn btn-outline-ink">Save courier charge</button>
+        </div>
+        <div class="full skeleton-text" id="rec-settings-note"></div>
+      </form>
+    </div>
+
+    <div class="filter-bar">
+      <input type="search" id="rec-f-search" class="form-control" placeholder="Search ID, item or resident" aria-label="Search" style="min-width:200px;flex:1 1 200px;">
+      <select id="rec-f-status" class="form-select" aria-label="Status"><option value="">All statuses</option></select>
+      <select id="rec-f-category" class="form-select" aria-label="Category"><option value="">All categories</option></select>
+      <input type="text" id="rec-f-room" class="form-control" placeholder="Room" aria-label="Room number" style="max-width:120px;">
+      <input type="date" id="rec-f-from" class="form-control" aria-label="From date">
+      <input type="date" id="rec-f-to" class="form-control" aria-label="To date">
+    </div>
+
+    <div class="rec-table" id="rec-table">
+      <div class="rec-row head"><div>Request</div><div>Item</div><div>Resident</div><div>Room</div><div>Status</div><div>Submitted</div></div>
+    </div>
+    <div id="pagination"></div>
+  </main>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/recovery.js"></script>
+</body>
+</html>

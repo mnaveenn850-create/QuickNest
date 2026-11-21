@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Recovery request — Smart Apartment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-root"></aside>
+
+  <main class="main-pane">
+    <div class="page-header">
+      <div>
+        <h1 id="rec-title">Loading…</h1>
+        <div class="eyebrow"><span class="ticket-code" id="rec-code"></span></div>
+      </div>
+      <div id="rec-header-tags"></div>
+    </div>
+
+    <div id="flash"></div>
+
+    <ol class="rec-tracker" id="rec-tracker" aria-label="Request progress"></ol>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div id="rec-action-area"></div>
+
+        <div class="panel">
+          <div class="panel-title">Resident</div>
+          <dl class="kv" id="rec-resident"></dl>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Item details</div>
+          <dl class="kv" id="rec-kv"></dl>
+          <div id="rec-photos"></div>
+        </div>
+
+        <div class="panel" id="rec-delivery-panel" hidden>
+          <div class="panel-title">Delivery &amp; payment</div>
+          <div id="rec-delivery"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Admin remarks</div>
+          <form id="rec-remarks-form" novalidate>
+            <textarea class="form-control mb-2" id="rec-remarks-text" rows="2" maxlength="1000" placeholder="Visible to the resident"></textarea>
+            <button type="submit" class="btn btn-outline-ink btn-sm">Save remarks</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="panel">
+          <div class="panel-title">Status history</div>
+          <div id="rec-timeline"><p class="skeleton-text">Loading…</p></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/recovery.js"></script>
+</body>
+</html>

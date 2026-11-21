@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sign in — Smart Apartment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<div class="login-shell">
+  <div class="login-brand">
+    <div class="login-brand-media" aria-hidden="true"></div>
+    <div class="login-brand-scrim" aria-hidden="true"></div>
+    <div class="login-brand-content">
+      <a href="/" class="login-logo">
+        <span class="login-logo-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-7h6v7"/><path d="M9 12h.01M15 12h.01M9 8h.01M15 8h.01"/></svg>
+        </span>
+        Smart Apartment
+      </a>
+
+      <div class="login-brand-copy">
+        <h2>Every reported issue gets a ticket, a timeline, and someone accountable for it.</h2>
+        <p>From the first report to the confirmed fix — residents, maintenance staff, and admins all work from the same record.</p>
+      </div>
+
+      <div class="login-roles-strip">
+        <div class="login-role-chip">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>
+          Resident
+        </div>
+        <div class="login-role-chip">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 1 0-5.6 5.6L3 18l3 3 6.1-6.1a4 4 0 0 0 5.6-5.6l-2.3 2.3-2-2Z"/></svg>
+          Maintenance staff
+        </div>
+        <div class="login-role-chip">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3.1 7.4-7 9-3.9-1.6-7-4.5-7-9V6Z"/></svg>
+          Admin
+        </div>
+      </div>
+
+      <div class="login-location">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <div>
+          <strong>Casagrand Highcity</strong>
+          <span>Chennai, Tamil Nadu</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-form-pane">
+    <div class="login-form-card">
+      <a href="/" class="btn btn-home-outline btn-sm btn-pill login-back">&larr; Back to home</a>
+
+      <h1>Welcome back</h1>
+      <p class="login-subhead">Sign in to report an issue, track a complaint, or manage your property.</p>
+
+      <div id="flash" role="alert" aria-live="assertive"></div>
+
+      <form id="email-check-form" novalidate>
+        <div class="login-field">
+          <label for="login-email">Email</label>
+          <div class="login-input-wrap">
+            <span class="login-input-icon">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            <input type="email" id="login-email" name="login-email" required autocomplete="username" autofocus placeholder="you@example.com" aria-describedby="login-email-error">
+          </div>
+          <p class="login-field-error" id="login-email-error" hidden></p>
+        </div>
+
+        <button type="submit" class="btn btn-home-primary login-submit" id="email-check-btn">
+          <span class="login-spinner" aria-hidden="true"></span>
+          <span class="login-submit-text">Continue</span>
+        </button>
+      </form>
+
+      <div id="login-method-step" hidden>
+        <p class="login-otp-sent-to">Signing in as <strong id="confirmed-email-display"></strong>. <button type="button" class="login-link-btn" id="change-email-btn">Use a different email</button></p>
+
+        <div class="login-tabs" role="tablist">
+          <button type="button" class="login-tab is-active" id="tab-password" role="tab" aria-selected="true" aria-controls="password-panel">Password</button>
+          <button type="button" class="login-tab" id="tab-otp" role="tab" aria-selected="false" aria-controls="otp-panel">Email code</button>
+        </div>
+
+        <div id="password-panel" role="tabpanel" aria-labelledby="tab-password">
+          <form id="login-form" novalidate>
+            <div class="login-field">
+              <div class="login-field-label-row">
+                <label for="password">Password</label>
+                <a href="/forgot-password.html" class="login-forgot">Forgot password?</a>
+              </div>
+              <div class="login-input-wrap">
+                <span class="login-input-icon">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                </span>
+                <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="••••••••" aria-describedby="password-error">
+                <button type="button" class="login-toggle-visibility" id="toggle-password" aria-label="Show password" aria-pressed="false">
+                  <svg class="icon-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="icon-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M3 3l18 18"/><path d="M10.6 5.1A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a13.2 13.2 0 0 1-3 3.7M6.5 6.6A13.4 13.4 0 0 0 2 12s3.5 7 10 7a9.9 9.9 0 0 0 4.4-1"/><path d="M9.5 9.6a3 3 0 0 0 4.2 4.2"/></svg>
+                </button>
+              </div>
+              <p class="login-caps-warning" id="caps-warning" hidden>Caps Lock is on</p>
+              <p class="login-field-error" id="password-error" hidden></p>
+            </div>
+
+            <label class="login-remember">
+              <input type="checkbox" id="remember-me">
+              <span>Remember me on this device</span>
+            </label>
+
+            <button type="submit" class="btn btn-home-primary login-submit" id="submit-btn">
+              <span class="login-spinner" aria-hidden="true"></span>
+              <span class="login-submit-text">Sign in</span>
+            </button>
+          </form>
+        </div>
+
+        <div id="otp-panel" role="tabpanel" aria-labelledby="tab-otp" hidden>
+          <form id="otp-request-form" novalidate>
+            <p class="login-otp-hint">We'll email you a 6-digit code — no password needed.</p>
+
+            <button type="submit" class="btn btn-home-primary login-submit" id="otp-request-btn">
+              <span class="login-spinner" aria-hidden="true"></span>
+              <span class="login-submit-text">Send code</span>
+            </button>
+          </form>
+
+          <form id="otp-verify-form" novalidate hidden>
+            <p class="login-otp-sent-to">Code sent to <strong id="otp-sent-to"></strong>. <button type="button" class="login-link-btn" id="otp-change-email">Use a different email</button></p>
+
+            <div class="login-field">
+              <label for="otp-code">6-digit code</label>
+              <input type="text" id="otp-code" name="otp-code" required inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}" placeholder="000000" class="login-otp-code-input" aria-describedby="otp-code-error">
+              <p class="login-field-error" id="otp-code-error" hidden></p>
+            </div>
+
+            <button type="submit" class="btn btn-home-primary login-submit" id="otp-verify-btn">
+              <span class="login-spinner" aria-hidden="true"></span>
+              <span class="login-submit-text">Verify &amp; sign in</span>
+            </button>
+
+            <button type="button" class="login-link-btn login-resend" id="otp-resend-btn">Resend code</button>
+          </form>
+        </div>
+      </div>
+
+      <p class="login-footer-note">
+        Need an account? Ask the apartment office to create one for you.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
