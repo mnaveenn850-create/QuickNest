@@ -1,19 +1,14 @@
 /* =====================================================================
-   Single source of truth for frontend configuration.
-
-   Static HTML/JS has no build-time env-var system, so this file is the
-   equivalent: one place to change per environment instead of editing a
-   duplicated <script> block in all 17 HTML pages. Copy this file to
-   config.local.js (gitignored) per environment if you don't want to
-   edit it directly, and swap the <script> tag in each HTML page.
+   QuickNest - Frontend Configuration
+   Production Backend: Render
    ===================================================================== */
 
-window.API_BASE_URL = window.API_BASE_URL || 'http://localhost:5000/api';
+// Backend API URL
+window.API_BASE_URL =
+    'https://quicknest-backend-75rd.onrender.com/api';
 
-// Dev-only, opt-in request logging (method/path/status — never the request
-// body, headers, or token). Flip to true locally; leave false in anything
-// resembling a shared/production build.
-window.API_DEBUG = window.API_DEBUG || false;
+// Enable or disable API debugging
+window.API_DEBUG = false;
 
-// Default per-request timeout, in ms, before a request is aborted.
-window.API_TIMEOUT_MS = window.API_TIMEOUT_MS || 15000;
+// Default API request timeout (15 seconds)
+window.API_TIMEOUT_MS = 15000;
