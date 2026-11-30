@@ -260,7 +260,7 @@ if (document.getElementById('complaint-title')) {
     try {
       const c = await Api.getComplaint(id);
       currentComplaint = c;
-      document.title = `${c.complaint_code} — Smart Apartment`;
+      document.title = `${c.complaint_code} — QuickNest`;
       document.getElementById('complaint-title').textContent = c.title;
       document.getElementById('complaint-code').innerHTML = `<span class="mono">${escapeHtml(c.complaint_code)}</span>`;
       document.getElementById('header-tags').innerHTML = `

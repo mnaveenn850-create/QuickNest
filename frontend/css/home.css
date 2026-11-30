@@ -1,5 +1,5 @@
 /* =====================================================================
-   Home page — extends the Smart Apartment design system (css/style.css)
+   Home page — extends the QuickNest design system (css/style.css)
    with the marketing-page layout. Reuses --tokens, .btn and .tag from
    the base stylesheet, but carries its own blue accent palette (below)
    so the rest of the app (dashboards, forms) keeps its indigo identity.

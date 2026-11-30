@@ -8,7 +8,7 @@ function escapeHtml(str) {
 }
 
 // Renders a branded, table-based HTML email (matching the app's indigo
-// "Smart Apartment" design). Table layout + inline styles are used deliberately —
+// "QuickNest" design). Table layout + inline styles are used deliberately —
 // most email clients (Outlook in particular) strip <style> blocks and
 // ignore modern CSS, so this is the layout that renders consistently.
 function renderEmail({ heading, bodyLines, ctaLabel, ctaUrl, footerNote, highlight }) {
@@ -41,7 +41,7 @@ function renderEmail({ heading, bodyLines, ctaLabel, ctaUrl, footerNote, highlig
           <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:12px;border:1px solid #E7E3D9;">
             <tr>
               <td style="background-color:#1D6F55;padding:24px 40px;border-radius:12px 12px 0 0;">
-                <span style="font-size:19px;font-weight:700;color:#ffffff;">Smart Apartment</span>
+                <span style="font-size:19px;font-weight:700;color:#ffffff;">QuickNest</span>
                 <span style="font-size:13px;color:#CFE8DB;margin-left:8px;">complaint &amp; issue tracking</span>
               </td>
             </tr>

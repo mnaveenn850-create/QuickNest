@@ -1,5 +1,5 @@
 -- =====================================================================
--- Smart Apartment Complaint & Issue Tracking System
+-- QuickNest Complaint & Issue Tracking System
 -- MySQL 8+ Schema
 --
 -- Covers: Auth, Apartment Users, Complaint Management, Digital Evidence,

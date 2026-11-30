@@ -92,11 +92,11 @@ const bad = (s) => console.log(`  [FAIL] ${s}`);
   try {
     const info = await sendEmail({
       to: sendTo,
-      subject: 'Smart Apartment: email test (not a real sign-in code)',
+      subject: 'QuickNest: email test (not a real sign-in code)',
       html: renderEmail({
         heading: 'Email test',
         bodyLines: [
-          'This is a test of the Smart Apartment email service. The number below is a sample only and cannot be used to sign in:',
+          'This is a test of the QuickNest email service. The number below is a sample only and cannot be used to sign in:',
           'If you received this message, outgoing email is working.',
         ],
         highlight: demo,

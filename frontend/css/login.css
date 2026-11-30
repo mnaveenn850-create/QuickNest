@@ -1,5 +1,5 @@
 /* =====================================================================
-   Login page — split-screen shell in the same blue "Smart Apartment"
+   Login page — split-screen shell in the same blue "QuickNest"
    identity as the home page (see css/home.css for the --home-* tokens
    and the shared property photo). Scoped under .login-* so it doesn't
    touch the .auth-shell classes register/forgot/reset still use.

@@ -1,7 +1,7 @@
 {
   "name": "apartment-complaint-system-backend",
   "version": "1.0.0",
-  "description": "Backend for the Smart Apartment Complaint & Issue Tracking System",
+  "description": "Backend for the QuickNest Complaint & Issue Tracking System",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

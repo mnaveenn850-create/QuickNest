@@ -1,4 +1,4 @@
-# Smart Apartment Complaint & Issue Tracking System
+# QuickNest Complaint & Issue Tracking System
 
 A full-stack system for residents to report apartment issues, admins to
 verify and assign them, and maintenance staff to resolve them — with a
@@ -50,26 +50,32 @@ curl http://localhost:5000/health
 
 ### 3. Frontend
 
-No install step — it's static files. Open `frontend/index.html` (the
-public home page — sign-in is at `frontend/login.html`) in a browser,
-or serve the folder:
+No install step — it's static files. Visit `http://localhost:5000` to
+open the public home page (sign-in is at `http://localhost:5000/login.html`).
+The backend serves the frontend and API on the same origin. Avoid opening
+the HTML files directly with `file://`.
+
+To serve the frontend separately:
 ```
 cd frontend
 npx serve .
 ```
 If your backend isn't at `http://localhost:5000/api`, edit
-`frontend/js/config.js` (the one place the API URL lives).
+`frontend/js/config.js` (the one place the API URL lives) and configure
+the backend's `CORS_ORIGIN` to match the frontend origin.
 
 ### 4. Try it
 
-1. Register a resident account from the frontend's sign-up page.
-2. An apartment needs to be assigned before that resident can submit a
+1. Accounts are stored in the database configured by `backend/.env`.
+   Accounts on the hosted deployment are separate from your local database.
+   Public sign-up is disabled; the apartment office creates accounts.
+2. To bootstrap a local installation, create an initial admin account
+   directly in the `users` table with a bcrypt-hashed password. That admin
+   can create resident and staff accounts from the "Residents & staff" page.
+3. An apartment needs to be assigned before a resident can submit a
    complaint — either insert a row into `resident_apartment` directly for
-   now, or sign in as an admin (see below) and use the "Residents & staff"
+   now, or sign in as an admin and use the "Residents & staff"
    page once apartments exist in the `apartments` table.
-3. To get an admin account, either insert one directly into the `users`
-   table (with a bcrypt-hashed password) or temporarily register as a
-   resident and update that row's `role` to `admin` in MySQL.
 
 ## Architecture notes
 

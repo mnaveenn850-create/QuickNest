@@ -161,7 +161,7 @@ function renderSidebar(user, activeHref) {
   const link = (item) =>
     `<a class="rail-link${item.href === active ? ' active' : ''}" href="${item.href}"${item.href === active ? ' aria-current="page"' : ''}>${icon(item.icon)}<span>${item.label}</span></a>`;
   const home = items[0].href;
-  const brand = `<a class="brand" href="${home}"><span class="brand-mark">${icon('building')}</span><span class="brand-name">Smart Apartment<small>${ROLE_LABEL[user.role] || ''}</small></span></a>`;
+  const brand = `<a class="brand" href="${home}"><span class="brand-mark">${icon('building')}</span><span class="brand-name">QuickNest<small>${ROLE_LABEL[user.role] || ''}</small></span></a>`;
 
   root.className = 'sidebar rail';
   root.innerHTML = `
@@ -181,7 +181,7 @@ function renderSidebar(user, activeHref) {
     bar.className = 'topbar';
     bar.innerHTML = `
       <div class="tb-left">
-        <a class="brand" href="${home}"><span class="brand-mark">${icon('building')}</span><span class="brand-name">Smart Apartment</span></a>
+        <a class="brand" href="${home}"><span class="brand-mark">${icon('building')}</span><span class="brand-name">QuickNest</span></a>
         <span class="tb-date">${escapeHtml(today)}</span>
       </div>
       <div class="tb-right">

@@ -281,7 +281,7 @@ async function recRun(button, task) {
   }
 
   function renderHeader(r) {
-    document.title = `${r.request_id} — Smart Apartment`;
+    document.title = `${r.request_id} — QuickNest`;
     document.getElementById('rec-title').textContent = r.item_name;
     document.getElementById('rec-code').textContent = r.request_id;
     document.getElementById('rec-header-tags').innerHTML = recTag(r.status);

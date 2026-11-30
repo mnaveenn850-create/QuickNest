@@ -1,4 +1,4 @@
-# Smart Apartment — Apartment Complaint & Issue Tracking System (Frontend)
+# QuickNest — Apartment Complaint & Issue Tracking System (Frontend)
 
 Plain HTML, CSS, and JavaScript with Bootstrap 5 (bundled locally under
 `vendor/`, no build step required). Talks to the Express/MySQL backend
@@ -9,28 +9,25 @@ built earlier in this project.
 1. Start the backend (`npm run dev` inside the `backend/` folder from the
    earlier deliverable), and confirm it's listening on the port in its
    `.env` (default `5000`).
-2. Open `index.html` directly in a browser — or serve the folder with any
-   static server, e.g.:
+2. Visit `http://localhost:5000` in your browser. The backend serves the
+   frontend itself, and the local API URL is selected automatically so
+   requests stay same-origin. Avoid opening `index.html` as a `file://` URL.
+   To serve the folder separately instead, use a static server, e.g.:
    ```
    npx serve .
    ```
    `index.html` is the public home page; sign-in lives at `login.html`.
-3. If your backend runs anywhere other than `http://localhost:5000/api`,
-   edit `js/config.js` (the single place `API_BASE_URL` lives — every page
-   loads this one file, so there's nothing else to change).
+3. The hosted API is used by default outside `localhost:5000`. If your
+   backend runs somewhere else, edit `js/config.js` (the single place
+   `API_BASE_URL` lives — every page loads this one file).
 4. **CORS**: the backend only accepts requests from the origin in its own
    `CORS_ORIGIN` env var (default `http://localhost:3000`) — it no longer
    falls back to allowing every origin. If you serve this frontend
    somewhere else, update the backend's `CORS_ORIGIN` to match, or requests
-   will fail with a CORS error in the browser console. In development the
-   backend also accepts any localhost origin — including the IPv6 literal
-   `http://[::1]:5000` and a `file://` page (`Origin: null`) — but keep the
-   URL-bar host consistent with `API_BASE_URL`: a page opened at
-   `http://[::1]:5000` (or `http://127.0.0.1:5000`) calling
-   `http://localhost:5000/api` is still cross-origin and will be blocked.
-   The cleanest option is to just open `http://localhost:5000` — the
-   Express backend serves this frontend itself, so everything is
-   same-origin and CORS never comes into play.
+   will fail with a CORS error in the browser console. When serving the
+   frontend separately, keep its origin consistent with the API URL; for
+   example, `http://127.0.0.1:5000` and `http://localhost:5000` are distinct
+   origins.
 
 ## Structure
 

@@ -90,7 +90,7 @@ exports.requestLoginOtp = catchAsync(async (req, res) => {
       html: renderEmail({
         heading: 'Your sign-in code',
         bodyLines: [
-          `Hi ${user.full_name || 'there'}, use this code to sign in to your Smart Apartment account:`,
+          `Hi ${user.full_name || 'there'}, use this code to sign in to your QuickNest account:`,
           `This code expires in ${OTP_EXPIRY_MINUTES} minutes and can only be used once.`,
           "If you didn't request this, you can safely ignore this email.",
         ],
@@ -194,7 +194,7 @@ exports.forgotPassword = catchAsync(async (req, res) => {
       html: renderEmail({
         heading: 'Reset your password',
         bodyLines: [
-          `Hi ${user.full_name || 'there'}, we received a request to reset the password for your Smart Apartment account.`,
+          `Hi ${user.full_name || 'there'}, we received a request to reset the password for your QuickNest account.`,
           `This link will expire in ${expiryMinutes} minutes for your account's safety.`,
           "If you didn't request this, you can safely ignore this email — your password will stay unchanged.",
         ],
@@ -244,7 +244,7 @@ exports.resetPassword = catchAsync(async (req, res) => {
     html: renderEmail({
       heading: 'Your password was changed',
       bodyLines: [
-        `Hi ${user.full_name || 'there'}, this confirms the password for your Smart Apartment account was just changed.`,
+        `Hi ${user.full_name || 'there'}, this confirms the password for your QuickNest account was just changed.`,
         'If you made this change, no further action is needed.',
         "If you didn't do this, please contact your building admin immediately — your account may be compromised.",
       ],
