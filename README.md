@@ -1,4 +1,4 @@
-# QuickNest Complaint & Issue Tracking System
+# QuickNest 
 
 A full-stack system for residents to report apartment issues, admins to
 verify and assign them, and maintenance staff to resolve them — with a
